@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd6e7">
+  <title>Милена, это для тебя 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div id="flash"></div>
+  <button id="sound" class="sound" aria-label="Звук">🔊</button>
+
+  <!-- ===== Экран 0: конверт ===== -->
+  <section id="intro" class="screen active">
+    <p class="intro-title">Милена, тебе письмо 💌</p>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="letter"><span>Для самой милой<br>девушки на свете ✨</span></div>
+        <div class="pocket"></div>
+        <div class="flap"></div>
+        <div class="seal">💗</div>
+      </div>
+    </div>
+    <p class="tap-hint">нажми, чтобы открыть</p>
+  </section>
+
+  <!-- ===== Основной экран ===== -->
+  <section id="app" class="screen">
+    <div class="card" id="card">
+
+      <div class="bubble" id="bubble"></div>
+      <svg class="bear" id="bear" viewBox="0 0 240 262" aria-hidden="true">
+        <defs>
+          <filter id="fluffy" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <radialGradient id="gFur" cx=".38" cy=".3" r=".8">
+            <stop offset="0" stop-color="#d39668"/>
+            <stop offset=".6" stop-color="#b0703f"/>
+            <stop offset="1" stop-color="#8b512c"/>
+          </radialGradient>
+          <radialGradient id="gFurDark" cx=".4" cy=".3" r=".8">
+            <stop offset="0" stop-color="#bf7f50"/>
+            <stop offset="1" stop-color="#7f4826"/>
+          </radialGradient>
+          <radialGradient id="gCream" cx=".45" cy=".35" r=".75">
+            <stop offset="0" stop-color="#fff1e0"/>
+            <stop offset="1" stop-color="#eec49d"/>
+          </radialGradient>
+          <radialGradient id="gEar" cx=".5" cy=".45" r=".6">
+            <stop offset="0" stop-color="#ffd3c4"/>
+            <stop offset="1" stop-color="#e79f8a"/>
+          </radialGradient>
+          <radialGradient id="gBlush" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ff6f9c" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#ff6f9c" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="gBow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff7aa6"/>
+            <stop offset="1" stop-color="#e0457b"/>
+          </linearGradient>
+          <radialGradient id="gEye" cx=".35" cy=".3" r=".8">
+            <stop offset="0" stop-color="#4a2c1d"/>
+            <stop offset="1" stop-color="#150b06"/>
+          </radialGradient>
+        </defs>
+
+        <!-- тень -->
+        <ellipse class="shadow" cx="120" cy="252" rx="72" ry="8" fill="#a04a6a" opacity=".18"/>
+
+        <!-- уши -->
+        <g class="ear-l"><circle cx="60" cy="46" r="27" fill="url(#gFurDark)" filter="url(#fluffy)"/>
+        <circle cx="61" cy="48" r="15" fill="url(#gEar)"/></g>
+        <g class="ear-r"><circle cx="180" cy="46" r="27" fill="url(#gFurDark)" filter="url(#fluffy)"/>
+        <circle cx="179" cy="48" r="15" fill="url(#gEar)"/></g>
+
+        <!-- тело -->
+        <ellipse cx="120" cy="192" rx="64" ry="54" fill="url(#gFur)" filter="url(#fluffy)"/>
+        <ellipse cx="120" cy="200" rx="40" ry="36" fill="url(#gCream)"/>
+        <path class="belly-heart" d="M120 216 C96 199 98 180 111 180 C116 180 120 184 120 188 C120 184 124 180 129 180 C142 180 144 199 120 216Z" fill="#ff4f86"/>
+
+        <!-- ступни -->
+        <ellipse cx="80" cy="232" rx="25" ry="19" fill="url(#gFurDark)" filter="url(#fluffy)"/>
+        <ellipse cx="80" cy="234" rx="14" ry="11" fill="url(#gEar)"/>
+        <circle cx="68" cy="220" r="4.5" fill="url(#gEar)"/><circle cx="80" cy="217" r="4.5" fill="url(#gEar)"/><circle cx="92" cy="220" r="4.5" fill="url(#gEar)"/>
+        <ellipse cx="160" cy="232" rx="25" ry="19" fill="url(#gFurDark)" filter="url(#fluffy)"/>
+        <ellipse cx="160" cy="234" rx="14" ry="11" fill="url(#gEar)"/>
+        <circle cx="148" cy="220" r="4.5" fill="url(#gEar)"/><circle cx="160" cy="217" r="4.5" fill="url(#gEar)"/><circle cx="172" cy="220" r="4.5" fill="url(#gEar)"/>
+
+        <!-- цветок (появляется в финале) -->
+        <g class="flower">
+          <path d="M58 205 Q50 175 44 150" stroke="#4caf6a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M50 178 Q36 170 34 182 Q44 186 50 178Z" fill="#5cc27a"/>
+          <circle cx="44" cy="135" r="8" fill="#ff7aa6"/><circle cx="33" cy="143" r="8" fill="#ff7aa6"/>
+          <circle cx="55" cy="143" r="8" fill="#ff7aa6"/><circle cx="37" cy="155" r="8" fill="#ff7aa6"/>
+          <circle cx="51" cy="155" r="8" fill="#ff7aa6"/><circle cx="44" cy="147" r="7" fill="#ffd166"/>
+        </g>
+
+        <!-- левая лапа -->
+        <g class="arm-l">
+          <ellipse cx="66" cy="186" rx="18" ry="31" fill="url(#gFurDark)" filter="url(#fluffy)" transform="rotate(22 66 186)"/>
+          <ellipse cx="56" cy="209" rx="9" ry="8" fill="url(#gEar)"/>
+        </g>
+        <!-- правая лапа (машет) -->
+        <g class="wave">
+          <ellipse cx="178" cy="162" rx="18" ry="31" fill="url(#gFurDark)" filter="url(#fluffy)" transform="rotate(32 178 162)"/>
+          <ellipse cx="192" cy="139" rx="9" ry="8" fill="url(#gEar)"/>
+        </g>
+
+        <!-- голова -->
+        <ellipse cx="120" cy="94" rx="68" ry="62" fill="url(#gFur)" filter="url(#fluffy)"/>
+        <path d="M106 35 q5 -10 10 -1 q5 -10 10 -1 q5 -10 10 1" stroke="#8b512c" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- бабочка -->
+        <g transform="translate(0 12)"><g class="bowtie">
+          <path d="M120 150 L98 138 Q92 150 98 162 Z" fill="url(#gBow)"/>
+          <path d="M120 150 L142 138 Q148 150 142 162 Z" fill="url(#gBow)"/>
+          <circle cx="104" cy="146" r="2" fill="#fff" opacity=".7"/><circle cx="136" cy="146" r="2" fill="#fff" opacity=".7"/>
+          <circle cx="103" cy="155" r="1.6" fill="#fff" opacity=".7"/><circle cx="137" cy="155" r="1.6" fill="#fff" opacity=".7"/>
+          <rect x="113" y="143" width="14" height="14" rx="5" fill="#d63a70"/>
+        </g></g>
+
+        <!-- щёчки -->
+        <ellipse class="blush" cx="76" cy="118" rx="16" ry="11" fill="url(#gBlush)"/>
+        <ellipse class="blush" cx="164" cy="118" rx="16" ry="11" fill="url(#gBlush)"/>
+
+        <!-- мордочка -->
+        <ellipse cx="120" cy="120" rx="33" ry="25" fill="url(#gCream)"/>
+
+        <!-- брови -->
+        <path class="brow" d="M82 76 L102 69" stroke="#3a2318" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="brow" d="M138 69 L158 76" stroke="#3a2318" stroke-width="3.5" stroke-linecap="round"/>
+
+        <!-- глаза -->
+        <g class="eyes"><g id="pupils">
+          <ellipse cx="94" cy="90" rx="8.5" ry="10.5" fill="url(#gEye)"/>
+          <circle cx="97.5" cy="85.5" r="3.4" fill="#fff"/><circle cx="91" cy="94.5" r="1.6" fill="#fff" opacity=".85"/>
+          <ellipse cx="146" cy="90" rx="8.5" ry="10.5" fill="url(#gEye)"/>
+          <circle cx="149.5" cy="85.5" r="3.4" fill="#fff"/><circle cx="143" cy="94.5" r="1.6" fill="#fff" opacity=".85"/>
+        </g></g>
+
+        <!-- глаза-сердечки -->
+        <path class="heye" d="M94 84.5 C94 79 83 79 83 85.6 C83 92.2 89.6 96.6 94 101 C98.4 96.6 105 92.2 105 85.6 C105 79 94 79 94 84.5Z" fill="#ff3d7f"/>
+        <path class="heye" d="M146 84.5 C146 79 135 79 135 85.6 C135 92.2 141.6 96.6 146 101 C150.4 96.6 157 92.2 157 85.6 C157 79 146 79 146 84.5Z" fill="#ff3d7f"/>
+
+        <!-- слёзы -->
+        <path class="tear t1" d="M86 100 q-6 10 0 13 q6 -3 0 -13z" fill="#7cc7ff"/>
+        <path class="tear t2" d="M154 100 q-6 10 0 13 q6 -3 0 -13z" fill="#7cc7ff"/>
+        <path class="tear t3" d="M89 100 q-6 10 0 13 q6 -3 0 -13z" fill="#a8dcff"/>
+        <path class="tear t4" d="M151 100 q-6 10 0 13 q6 -3 0 -13z" fill="#a8dcff"/>
+
+        <!-- носик и рот -->
+        <path d="M108 106 Q120 99 132 106 Q131 117 120 119 Q109 117 108 106Z" fill="#2e1a10"/>
+        <ellipse cx="114.5" cy="106" rx="4.5" ry="2.2" fill="#fff" opacity=".55"/>
+        <path d="M120 119 L120 124" stroke="#2e1a10" stroke-width="3" stroke-linecap="round"/>
+        <path id="mouth" d="M107 123 Q113.5 131 120 124 Q126.5 131 133 123" stroke="#2e1a10" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- 1. Привет -->
+      <div class="step active" id="s1">
+        <h1>Привет, <span class="name">Милена</span>! 👋</h1>
+        <p class="txt" id="t1"></p>
+        <div class="row reveal" id="r1"><button class="btn btn-yes" id="toQuestion">Какой? 🙈</button></div>
+      </div>
+
+      <!-- 2. Вопрос -->
+      <div class="step" id="s2">
+        <h1 id="question"></h1>
+        <p class="txt" id="plea">Мишка очень-очень надеется… 🥺</p>
+        <div class="row">
+          <button class="btn btn-yes" id="yesBtn">Да! 💖</button>
+          <button class="btn btn-no" id="noBtn">Нет</button>
+        </div>
+      </div>
+
+      <!-- 3. Куда -->
+      <div class="step" id="s3">
+        <h1>Ура-а-а! 🥰</h1>
+        <p class="txt short">Куда пойдём, принцесса?</p>
+        <div class="grid g3" id="places">
+          <button class="opt" data-v="в парк"><span class="em">🌳</span>Парк</button>
+          <button class="opt" data-v="в уютную кофейню"><span class="em">☕</span>Кофейня</button>
+          <button class="opt" data-v="в кино"><span class="em">🎬</span>Кино</button>
+          <button class="opt" data-v="за мороженым"><span class="em">🍦</span>Мороженое</button>
+          <button class="opt" data-v="смотреть закат"><span class="em">🌅</span>Закат</button>
+          <button class="opt" data-v="на сюрприз 🤫"><span class="em">🎁</span>Сюрприз</button>
+        </div>
+      </div>
+
+      <!-- 4. Когда -->
+      <div class="step" id="s4">
+        <h1>Когда тебе удобно? 🗓️</h1>
+        <div class="grid g2" id="times">
+          <button class="opt" data-v="сегодня вечером"><span class="em">🌙</span>Сегодня</button>
+          <button class="opt" data-v="завтра"><span class="em">☀️</span>Завтра</button>
+          <button class="opt" data-v="в выходные"><span class="em">🎈</span>В выходные</button>
+          <button class="opt" data-v="когда ты скажешь"><span class="em">💌</span>Как скажешь</button>
+        </div>
+      </div>
+
+      <!-- 5. Финал -->
+      <div class="step" id="s5">
+        <div class="polaroid" id="polaroid" hidden>
+          <img src="photo.jpg" alt="" onload="this.parentNode.hidden = false">
+          <span>Ты 💕</span>
+        </div>
+        <h1>Это свидание! 💕</h1>
+        <div class="ticket">
+          🎟️ <b>Приглашение на прогулку</b><br>
+          Для: <b>Милены</b><br>
+          Куда: <b id="tPlace"></b><br>
+          Когда: <b id="tTime"></b><br>
+          Статус: <b>мишка уже ждёт 🧸</b>
+        </div>
+        <p class="love-note" id="note"></p>
+        <div class="row reveal" id="hugRow">
+          <button class="btn btn-yes" id="hugBtn">Обнять мишку 🤗</button>
+        </div>
+        <p class="hug-count" id="hugCount"></p>
+        <p class="hint reveal" id="hint">Сделай скриншот и отправь мне 😉</p>
+        <button class="btn btn-ghost reveal" id="replay">Посмотреть ещё раз 🔁</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Праздник после «Да» ===== -->
+  <div id="celebrate" class="celebrate">
+    <div class="big-heart">💖</div>
+    <div class="big" id="ura"></div>
+    <div class="sub">Мишка самый счастливый на свете 🥹</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
