@@ -431,7 +431,7 @@ setupGrid('times', 'time', async () => {
   let n = 0;
   const iv = setInterval(() => { firework(); if (++n >= 10) clearInterval(iv); }, 650);
   await wait(900);
-  await typeText($('note'), 'Милена, спасибо, что сказала «да» 🥹 Обещаю, это будет самая тёплая прогулка. Мишка уже считает минуты до встречи 💕', 42);
+  await typeText($('note'), 'Милана, спасибо, что сказала «да» 🥹 Обещаю, это будет самая тёплая прогулка. Мишка уже считает минуты до встречи 💕', 42);
   $('hugRow').classList.add('on');
   $('hint').classList.add('on');
   $('replay').classList.add('on');
@@ -463,7 +463,7 @@ addEventListener('pointermove', (e) => {
 });
 
 // нажатие на мишку — щекотка
-const tickles = ['Хи-хи, щекотно! 🙈', 'Милена, ты самая красивая ✨', 'Я тебя очень жду 💕', 'Обнимашки? 🤗', 'Ой, мне приятно 😊', 'Ты мне нравишься 🥰'];
+const tickles = ['Хи-хи, щекотно! 🙈', 'Милана, ты самая красивая ✨', 'Я тебя очень жду 💕', 'Обнимашки? 🤗', 'Ой, мне приятно 😊', 'Ты мне нравишься 🥰'];
 let tIdx = 0;
 bear.addEventListener('click', (e) => {
   burst(e.clientX, e.clientY, 18, 5);
